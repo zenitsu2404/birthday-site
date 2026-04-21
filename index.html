@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Birthday Surprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:'Poppins',sans-serif;
+height:100vh;
+display:flex;
+align-items:on top;
+justify-content:center;
+overflow:hidden;
+background:linear-gradient(135deg,#ffd6e7,#e0c3fc,#c3f0ff);
+transition:0.6s;
+}
+
+.dark{
+background:linear-gradient(135deg,#0f0f1a,#1c1c3a,#2d2d5a);
+color:white;
+}
+
+.container{
+text-align:center;
+max-width:560px;
+background:white;
+padding:45px 35px;
+border-radius:25px;
+box-shadow:0 20px 50px rgba(0,0,0,0.2);
+animation:float 5s ease-in-out infinite;
+}
+
+.dark .container{background:#2a2a45}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+100%{transform:translateY(0)}
+}
+
+.photo{
+width:130px;
+height:130px;
+border-radius:50%;
+object-fit:cover;
+border:6px solid #ffd6e7;
+margin-bottom:15px;
+}
+
+h1{
+font-family:'Pacifico',cursive;
+font-size:42px;
+margin-bottom:10px;
+}
+
+p{
+font-size:17px;
+color:#555;
+line-height:1.6;
+}
+
+.dark p{color:#ddd}
+
+button{
+margin-top:15px;
+padding:11px 22px;
+border:none;
+border-radius:30px;
+background:#ff6fa5;
+color:white;
+font-size:15px;
+cursor:pointer;
+margin-right:6px;
+transition:0.3s;
+}
+
+button:hover{transform:scale(1.06)}
+
+.message{margin-top:20px;min-height:40px;font-weight:500}
+
+.cake{
+font-size:65px;
+margin-top:15px;
+cursor:pointer;
+}
+
+.candle-out{opacity:0.3}
+
+/* hearts */
+.heart{
+position:absolute;
+color:#ff6fa5;
+animation:fall linear infinite;
+}
+@keyframes fall{
+0%{transform:translateY(-10vh);opacity:1}
+100%{transform:translateY(110vh);opacity:0}
+}
+
+/* confetti */
+.confetti{
+position:absolute;
+width:8px;
+height:8px;
+animation:confettiFall linear forwards;
+}
+
+@keyframes confettiFall{
+0%{transform:translateY(-10vh) rotate(0deg)}
+100%{transform:translateY(100vh) rotate(720deg)}
+}
+
+/* gift */
+.gift{
+font-size:55px;
+margin-top:10px;
+cursor:pointer;
+}
+
+.gallery{
+margin-top:15px;
+display:flex;
+justify-content:center;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.gallery img{
+width:100px;
+height:90x;
+object-fit:cover;
+border-radius:10px;
+}
+
+</style></head><body><div class="container"><img src="friend.jpeg" class="photo"><h1>Happy Birthday 🎉</h1><p>
+Today the world celebrates someone truly special. Thank you for being an incredible friend and making life brighter.
+</p><div class="cake" onclick="blowCandles()">🎂</div><div class="gift" onclick="openGift()">🎁</div><a href="message.html"><button>Birthday Message ✨</button></a><a href="voice.html"><button ></button>Voice Message 🎤</button></a>
+<div style="margin-top:20px;">
+<button onclick="surprise()" style="
+padding:12px 25px;
+background:#ff9ecf;
+border:none;
+border-radius:20px;
+font-size:16px;
+cursor:pointer;
+">
+
+</script>
+<div class="message" id="msg"></div><div class="gallery">
+<img src="photo1.jpeg">
+<img src="photo2.jpeg">
+<img src="photo3.jpeg">
+</div></div><audio id="music" autoplay loop>
+<source src="birthday.mp3" type="audio/mpeg">
+</audio><audio id="voice">
+<source src="voice.ogg" type="audio/mpeg">
+</audio><script>
+
+// typing message
+function showMessage(){
+const text="Happy Birthday! May your life be filled with happiness, dreams, laughter and success. I'm so lucky to have a friend like you ❤️";
+let i=0;
+const msg=document.getElementById("msg");
+msg.innerHTML="";
+
+function typing(){
+if(i<text.length){
+msg.innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,40);
+}
+}
+
+typing();
+launchConfetti();
+}
+
+
+// hearts
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove()},6000);
+}
+setInterval(createHeart,300);
+
+// confetti
+function launchConfetti(){
+for(let i=0;i<90;i++){
+const conf=document.createElement("div");
+conf.classList.add("confetti");
+conf.style.left=Math.random()*100+"vw";
+conf.style.background=`hsl(${Math.random()*360},70%,60%)`;
+conf.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(conf);
+setTimeout(()=>{conf.remove()},5000);
+}
+}
+
+// cake
+function blowCandles(){
+document.querySelector(".cake").classList.add("candle-out");
+launchConfetti();
+}
+
+// gift
+function openGift(){
+launchConfetti();
+alert("Surprise! You are the best friend anyone could ask for! 🎉");
+}
+
+// voice message
+function playVoice(){
+document.getElementById("voice").play();
+}
+
+</script></body>
+
+</html>

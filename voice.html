@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Voice Message</title>
+
+<style>
+
+body{
+  background:#cfe8ff;
+  font-family: Arial, sans-serif;
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* popup */
+.popup{
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#ffc0cb;
+  padding:12px 25px;
+  border-radius:10px;
+  font-weight:bold;
+  animation:popup 4s ease forwards;
+  z-index:3;
+}
+
+@keyframes popup{
+  0%{opacity:0; transform:translate(-50%,-20px);}
+  20%{opacity:1;}
+  80%{opacity:1;}
+  100%{opacity:0; transform:translate(-50%,-40px);}
+}
+
+/* center card */
+.container{
+  background:white;
+  padding:35px;
+  border-radius:20px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.15);
+  position:relative;
+  z-index:2;
+}
+
+/* go back button */
+.back{
+  display:inline-block;
+  margin-top:20px;
+  padding:10px 22px;
+  background:#ffc0cb;
+  color:black;
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+/* balloons */
+.balloon{
+  position:absolute;
+  font-size:35px;
+  bottom:-50px;
+  animation:rise 12s linear infinite;
+}
+
+@keyframes rise{
+  0%{transform:translateY(0); opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(-120vh); opacity:0;}
+}
+
+/* sparkles */
+.sparkle{
+  position:absolute;
+  top:-20px;
+  font-size:20px;
+  animation:fall 8s linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(110vh);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<!-- balloons -->
+<div class="balloon" style="left:10%; animation-delay:0s;">🎈</div>
+<div class="balloon" style="left:25%; animation-delay:3s;">🎐</div>
+<div class="balloon" style="left:40%; animation-delay:5s;">🎈</div>
+<div class="balloon" style="left:60%; animation-delay:2s;">🎐</div>
+<div class="balloon" style="left:75%; animation-delay:4s;">🎈</div>
+
+<!-- sparkles -->
+<div class="sparkle" style="left:15%; animation-delay:1s;">✨</div>
+<div class="sparkle" style="left:35%; animation-delay:3s;">✨</div>
+<div class="sparkle" style="left:55%; animation-delay:2s;">✨</div>
+<div class="sparkle" style="left:75%; animation-delay:4s;">✨</div>
+
+<div class="container">
+
+<h2>Ignore my voice🤭💗</h2>
+
+<audio controls>
+  <source src="voice.ogg" type="audio/mpeg">
+</audio>
+
+<br>
+
+<a href="index.html" class="back">Go Back</a>
+
+</div>
+
+</body>
+</html>
+
+  

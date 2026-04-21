@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Message</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+overflow:hidden;
+}
+
+/* background image */
+.bg{
+position:fixed;
+width:100%;
+height:100%;
+background:solid;
+background-size:cover;
+background-position:center;
+animation:zoom 20s infinite alternate;
+}
+
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+/* dark overlay */
+.overlay{
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.35);
+}
+
+/* card */
+.card{
+position:relative;
+z-index:3;
+background:rgba(255,255,255,0.9);
+padding:40px;
+border-radius:25px;
+text-align:center;
+max-width:420px;
+}
+
+/* cake animation */
+.cake{
+font-size:60px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0);}
+}
+
+h1{
+color:#ff6b81;
+}
+
+/* button */
+.back{
+display:inline-block;
+margin-top:20px;
+padding:10px 20px;
+background:#ffc0cb;
+border-radius:12px;
+text-decoration:none;
+color:black;
+font-weight:bold;
+}
+
+/* floating emojis */
+.emoji{
+position:absolute;
+font-size:30px;
+bottom:-50px;
+animation:float 7s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(0);}
+to{transform:translateY(-120vh);}
+}
+
+.e1{left:10%;}
+.e2{left:30%;animation-duration:6s;}
+.e3{left:50%;animation-duration:8s;}
+.e4{left:70%;animation-duration:7s;}
+.e5{left:85%;animation-duration:9s;}
+
+/* confetti */
+.confetti{
+position:absolute;
+top:-10px;
+font-size:20px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+.c1{left:15%;}
+.c2{left:35%;animation-duration:6s;}
+.c3{left:55%;animation-duration:7s;}
+.c4{left:75%;animation-duration:5s;}
+.c5{left:90%;animation-duration:6s;}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<!-- music -->
+<audio autoplay loop>
+<source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<!-- floating emojis -->
+<div class="emoji e1">🎈</div>
+<div class="emoji e2">🎂</div>
+<div class="emoji e3">✨</div>
+<div class="emoji e4">🎈</div>
+<div class="emoji e5">🎂</div>
+
+<!-- confetti -->
+<div class="confetti c1">🎉</div>
+<div class="confetti c2">🎊</div>
+<div class="confetti c3">✨</div>
+<div class="confetti c4">🎉</div>
+<div class="confetti c5">🎊</div>
+
+<div class="card">
+
+
+
+<h1>Happy Birthday 🎉</h1>
+
+<p>
+Wishing you a day full of love, happiness, laughter, and beautiful memories.  
+You are an amazing friend and you deserve the best birthday ever. 💖
+</p>
+
+<a href="index.html" class="back">Go Back</a>
+
+</div>
+
+</body>
+</html>
